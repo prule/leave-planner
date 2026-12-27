@@ -57,3 +57,32 @@ Domain rule: **hours are the source of truth**; days are derived via `hoursPerDa
 - **`dist/` is gitignored** (a build artifact). `vite.config.js` is a stale compiled copy of `vite.config.ts` — edit the `.ts`; don't commit regenerated `.js`.
 - **Privacy:** never introduce a backend, remote storage, or personal-data upload — data stays in the browser by design.
 - Planning docs and specs live under `openspec/` (OpenSpec workflow).
+
+## Engineering rules
+
+Follow the engineering rules, loaded here from `docs/rules/`. Say so before deviating.
+
+@docs/rules/rules/core.md
+@docs/rules/rules/security.md
+@docs/rules/rules/operations.md
+@docs/rules/rules/testing.md
+@docs/rules/rules/docs.md
+@docs/rules/rules/stack.md
+@docs/rules/rules/subsystems.md
+@docs/rules/rules/web.md
+@docs/rules/rules/app.md
+
+`docs/rules/` is vendored from github.com/prule/engineering-rules. **Never edit it here.** Change it upstream, then pull with `git subtree pull --prefix docs/rules https://github.com/prule/engineering-rules.git main --squash`. A PR that pulls it gets a merge commit, not a squash, so the `git-subtree-split` line survives for the next pull.
+
+## Deviations from the rules
+
+- Vue 3, Pinia and LocalStorage, not React, Zustand and Dexie: an existing project keeps its stack (`stack.md`).
+
+## Not yet aligned with the rules
+
+These predate the engineering rules. They are gaps to close, not choices; do not copy them.
+
+- No `./run` script, `.editorconfig` or `sonar-project.properties`.
+- No tests, formatter, linter or commit hooks; CI only builds.
+- Version ranges (`^`) in `package.json`, and Actions pinned by tag, not digest.
+- `noUncheckedIndexedAccess` is off, and external data isn't validated with Zod.
