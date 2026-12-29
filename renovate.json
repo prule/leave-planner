@@ -1,12 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>prule/renovate-config:node"],
-  "packageRules": [
-    { "matchFileNames": ["docs/rules/**"], "enabled": false },
-    {
-      "description": "Hold the shared preset's automerge: no PR check here builds or tests the app, and main deploys. Remove once PRs run the build and tests.",
-      "matchPackageNames": ["*"],
-      "automerge": false
-    }
-  ]
+  "packageRules": [{ "matchFileNames": ["docs/rules/**"], "enabled": false }]
 }
