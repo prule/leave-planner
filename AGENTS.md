@@ -98,7 +98,7 @@ to apply without waiting, and make update edits without asking.
 4. **Fix**: fix every finding from any review (or record in the retro why not), and rerun Verify. If a
    fix changes the behaviour, update the change's spec deltas and tasks to match
    (`/openspec-update-change`).
-5. **Draft PR**: commit (Conventional Commits), push, and open a draft PR. No CI tests a PR here, so put the result
+5. **Draft PR**: commit (Conventional Commits), push, and open a draft PR. CI only builds a PR here, so put the result
    of each Verify check in it.
 6. **Archive**: run `/openspec-archive-change` so the spec deltas merge into `openspec/specs/` and the
    change moves to `openspec/changes/archive/`.
