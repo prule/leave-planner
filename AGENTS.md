@@ -68,11 +68,7 @@ All of these must pass:
 ## Process
 
 Before you start a backlog item, read [`docs/rules/process/backlog-item.md`](docs/rules/process/backlog-item.md) and
-follow it. Here:
-
-- Scenarios are tried by hand, not by a passing test: there is no test runner yet.
-- CI only builds a PR, so put the result of each Verify check in it.
-- Never merge: the user does, because merging publishes the site and no CI has tested it.
+follow it.
 
 ## Engineering rules
 
