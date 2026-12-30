@@ -19,5 +19,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Type-checks, then builds. There are no tests to run yet.
+      - run: pnpm test
+      # Type-checks, then builds.
       - run: pnpm build

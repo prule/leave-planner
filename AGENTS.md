@@ -45,6 +45,7 @@ Domain rule: **hours are the source of truth**; days are derived via `hoursPerDa
 - `pnpm build` — alias of `build:cf` (runs `vue-tsc -b` typecheck, then `vite build`)
 - `pnpm build:cf` — build with base `/` (Cloudflare custom domain root)
 - `pnpm build:gh` — build with base `/leave-planner/` (GitHub Pages subpath)
+- `pnpm test` — Vitest once, with coverage; `pnpm test:watch` reruns on change
 - `pnpm preview` — preview a build
 - `pnpm deploy` — deploy both targets (`deploy:cf` then `deploy:gh`)
 - `pnpm deploy:cf` — build (base `/`) + `wrangler pages deploy dist`
@@ -52,7 +53,7 @@ Domain rule: **hours are the source of truth**; days are derived via `hoursPerDa
 
 ## Conventions & gotchas
 
-- **No test runner and no linter.** The only automated check is the `vue-tsc -b` typecheck run inside `build`. Run `pnpm build` to verify a change compiles.
+- **Unit tests, but no linter.** Vitest runs `src/**/*.test.ts` in jsdom, configured in `vitest.config.ts`. The `vue-tsc -b` typecheck runs inside `build`, not `test`.
 - **Two build base paths.** The app deploys to Cloudflare Pages (`leaveplanner.vamonossoftware.com`, base `/`) and GitHub Pages (base `/leave-planner/`). A single build cannot serve both — always use the matching `build:*`/`deploy:*` script; never publish one target's `dist/` to the other.
 - **`dist/` is gitignored** (a build artifact). `vite.config.js` is a stale compiled copy of `vite.config.ts` — edit the `.ts`; don't commit regenerated `.js`.
 - **Privacy:** never introduce a backend, remote storage, or personal-data upload — data stays in the browser by design.
@@ -63,7 +64,8 @@ Domain rule: **hours are the source of truth**; days are derived via `hoursPerDa
 All of these must pass:
 
 - `pnpm build`, which type-checks
-- each scenario tried by hand in `pnpm dev`, because there is no test runner yet
+- `pnpm test`, with a test for each scenario
+- a UI change tried in `pnpm dev`
 
 ## Process
 
@@ -139,6 +141,6 @@ If your tool does not expand the `@` lines below, open and read each of those fi
 These predate the engineering rules. They are gaps to close, not choices; do not copy them.
 
 - No `./run` script, `.editorconfig` or `sonar-project.properties`.
-- No tests, formatter, linter or commit hooks; CI only builds.
+- No formatter, linter or commit hooks. Only the balance calculations and the store have tests, and there are no e2e tests.
 - Version ranges (`^`) in `package.json`, and Actions pinned by tag, not digest.
 - `noUncheckedIndexedAccess` is off, and external data isn't validated with Zod.

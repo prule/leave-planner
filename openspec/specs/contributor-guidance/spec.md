@@ -23,7 +23,7 @@ The repository SHALL contain a root `CLAUDE.md` that orients an AI agent or new 
 #### Scenario: No invented tooling
 
 - **WHEN** `CLAUDE.md` describes checks or tooling
-- **THEN** it reflects the repository as it is (no test runner, no linter; `vue-tsc` typecheck via `build`) and does not reference tools that are not configured
+- **THEN** it reflects the repository as it is (Vitest unit tests, no linter; `vue-tsc` typecheck via `build`) and does not reference tools that are not configured
 
 #### Scenario: Captures the base-path duality
 
