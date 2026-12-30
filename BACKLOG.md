@@ -19,7 +19,7 @@ No items yet.
 
 - **Outcome**: the change in the world, from the point of view of who gets it, such as the user.
 - **Why now**: why it is at this point in the order.
-- **We know it's done when**: observable checks. Each one needs a step someone can follow and see, or a test once there is a test runner.
+- **We know it's done when**: observable checks. Each one needs a test that proves it.
 - **Not in this item**: scope the builder must not pull in.
 - **Depends on**: items that must be Done first.
 
