@@ -35,4 +35,4 @@ rules:
     - Every "We know it's done when" check of the backlog item is covered by at least one scenario.
   tasks:
     - End with a task to run Verify (`CLAUDE.md`).
-    - tasks.md never edits `BACKLOG.md`. A follow-up goes in the design and the retro; the process steps in `CLAUDE.md` set the item's status.
+    - tasks.md never edits `BACKLOG.md`. A follow-up goes in the design and the retro; the process steps in `docs/rules/process/backlog-item.md` set the item's status.
