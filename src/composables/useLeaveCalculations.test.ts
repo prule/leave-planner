@@ -11,6 +11,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers()
+  vi.unstubAllEnvs()
 })
 
 function planFromJanuary() {
@@ -78,4 +79,16 @@ test('balance_override_re_anchors_later_months', () => {
   store.setMonthlyBalance({ month: '2026-02', balance: 50 })
 
   expect(rows.value.map(r => r.closingBalance)).toEqual([110, 50, 60])
+})
+
+test.each([
+  ['west_of_utc', 'America/Los_Angeles'],
+  ['east_of_utc', 'Australia/Sydney']
+])('a_plan_from_the_first_of_the_month_starts_in_that_month_%s', (_, timeZone) => {
+  vi.stubEnv('TZ', timeZone)
+  const { store, rows } = planFromJanuary()
+
+  store.settings.startDate = '2026-01-01'
+
+  expect(rows.value[0]).toMatchObject({ monthKey: '2026-01', openingBalance: 100 })
 })
