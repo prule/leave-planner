@@ -9,4 +9,4 @@
 ## 2. Integration
 
 - [x] 2.1 Run Verify (`CLAUDE.md`), including the app in `pnpm dev` with the browser in Sydney and Los Angeles; every check passes
-- [ ] 2.2 Open the draft PR; its CI checks are green
+- [x] 2.2 Open the draft PR; its CI checks are green
