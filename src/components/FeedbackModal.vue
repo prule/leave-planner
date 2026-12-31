@@ -1,6 +1,12 @@
 <template>
-  <div v-if="isOpen" class="fixed inset-0 bg-gray-600/50 overflow-y-auto h-full w-full z-50" @click.self="close">
-    <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+  <div
+    v-if="isOpen"
+    class="fixed inset-0 bg-gray-600/50 overflow-y-auto h-full w-full z-50"
+    @click.self="close"
+  >
+    <div
+      class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white"
+    >
       <div class="flex justify-between items-center pb-3">
         <h3 class="text-2xl font-bold"></h3>
         <button @click="close" class="text-gray-400 hover:text-gray-600">
@@ -31,9 +37,9 @@ defineProps({
   },
 });
 
-const emit = defineEmits(['close']);
+const emit = defineEmits(["close"]);
 
 function close() {
-  emit('close');
+  emit("close");
 }
 </script>

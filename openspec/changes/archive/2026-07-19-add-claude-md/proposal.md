@@ -10,9 +10,11 @@ The repo has no `CLAUDE.md`, so AI coding agents (and new contributors) must re-
 ## Capabilities
 
 ### New Capabilities
+
 - `contributor-guidance`: A root `CLAUDE.md` that orients an AI agent or contributor to the codebase's stack, structure, and workflows.
 
 ### Modified Capabilities
+
 <!-- none -->
 
 ## Impact

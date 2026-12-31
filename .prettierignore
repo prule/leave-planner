@@ -1,0 +1,7 @@
+dist/
+coverage/
+docs/rules/
+.agents/
+.claude/
+pnpm-lock.yaml
+project_audit_report.md

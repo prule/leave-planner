@@ -3,7 +3,7 @@ To make the app actually refresh when new code is deployed, you need to handle t
 In a PWA, the browser downloads the new code in the background but won't apply it immediately because it doesn't want to interrupt the user (and to ensure all tabs are in sync).
 
 1. Configure the Plugin for "Prompt" or "Auto"
-First, decide how you want the update to happen in your vite.config.ts.
+   First, decide how you want the update to happen in your vite.config.ts.
 
 Option A: The "Prompt" Strategy (Recommended)
 This shows the user a "New version available! Reload?" button.
@@ -11,12 +11,12 @@ This shows the user a "New version available! Reload?" button.
 TypeScript
 // vite.config.ts
 export default defineConfig({
-  plugins: [
-    VitePWA({
-      registerType: 'prompt', // This waits for user permission
-      // ... other config
-    })
-  ]
+plugins: [
+VitePWA({
+registerType: 'prompt', // This waits for user permission
+// ... other config
+})
+]
 })
 
 Option B: The "Auto Update" Strategy
@@ -28,7 +28,7 @@ TypeScript
 registerType: 'autoUpdate'
 
 2. Implement the Logic in ReloadPrompt.vue
-You need to use the useRegisterSW hook from the virtual module we fixed earlier. This hook gives you a flag (needRefresh) and a function (updateServiceWorker).
+   You need to use the useRegisterSW hook from the virtual module we fixed earlier. This hook gives you a flag (needRefresh) and a function (updateServiceWorker).
 
 Code snippet
 <template>
@@ -69,14 +69,14 @@ const {
 </script>
 
 3. The "Gotcha" with GitHub Actions/CI
-For this to work in production, your GitHub Action must ensure that the sw.js (Service Worker) file is not cached by the server (Nginx/Vercel/Cloudflare).
+   For this to work in production, your GitHub Action must ensure that the sw.js (Service Worker) file is not cached by the server (Nginx/Vercel/Cloudflare).
 
 The Problem: If your server tells the browser to cache sw.js for a year, the browser will never check for your new code.
 
 The Fix: Ensure your hosting provider sets Cache-Control: no-cache for the sw.js file.
 
 4. Testing it Locally
-You cannot test PWA updates easily with npm run dev. You must:
+   You cannot test PWA updates easily with npm run dev. You must:
 
 Run npm run build.
 

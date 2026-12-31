@@ -7,11 +7,13 @@ Cloudflare Web Analytics is a cookieless, privacy-first analytics product that w
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Remove all Google Analytics code from the app.
 - Add Cloudflare Web Analytics via its beacon script.
 - Keep the change contained to `index.html` (no build/runtime code changes).
 
 **Non-Goals:**
+
 - Migrating hosting to Cloudflare Pages (staying on GitHub Pages).
 - Custom event tracking or a consent banner (page views only; Cloudflare Web Analytics is cookieless so no consent prompt is required for it).
 - Preserving historical Google Analytics data.
@@ -21,8 +23,11 @@ Cloudflare Web Analytics is a cookieless, privacy-first analytics product that w
 - **Provider: Cloudflare Web Analytics (beacon) over Cloudflare Pages Web Analytics binding.** The site is on GitHub Pages, so the beacon-script variant is the only option. It requires a site token created in the Cloudflare dashboard (Analytics & Logs → Web Analytics → Add a site).
 - **Placement: single `<script defer>` beacon tag before `</body>`.** Standard Cloudflare snippet:
   ```html
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "<CF_TOKEN>"}'></script>
+  <script
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "<CF_TOKEN>"}'
+  ></script>
   ```
   `defer` keeps it off the critical path.
 - **Token handling: hard-coded in `index.html`.** The beacon token is public by design (visible to any site visitor), so no secret management is needed. Placeholder `<CF_TOKEN>` in the repo until the real token is issued.

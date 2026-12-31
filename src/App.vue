@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import SettingsView from './components/SettingsView.vue'
-import SpreadsheetView from './components/SpreadsheetView.vue'
-import AboutView from './components/AboutView.vue'
-import ReloadPrompt from './components/ReloadPrompt.vue'
-import FeedbackModal from './components/FeedbackModal.vue'
+import { ref } from "vue";
+import SettingsView from "./components/SettingsView.vue";
+import SpreadsheetView from "./components/SpreadsheetView.vue";
+import AboutView from "./components/AboutView.vue";
+import ReloadPrompt from "./components/ReloadPrompt.vue";
+import FeedbackModal from "./components/FeedbackModal.vue";
 
-const currentView = ref<'spreadsheet' | 'settings' | 'about'>('spreadsheet')
-const isFeedbackModalOpen = ref(false)
+const currentView = ref<"spreadsheet" | "settings" | "about">("spreadsheet");
+const isFeedbackModalOpen = ref(false);
 </script>
-
 
 <template>
   <div class="min-h-screen bg-gray-100 font-sans text-gray-900">
@@ -28,7 +27,7 @@ const isFeedbackModalOpen = ref(false)
                   currentView === 'spreadsheet'
                     ? 'border-blue-500 text-gray-900'
                     : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
-                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium'
+                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium',
                 ]"
               >
                 Planner
@@ -39,7 +38,7 @@ const isFeedbackModalOpen = ref(false)
                   currentView === 'settings'
                     ? 'border-blue-500 text-gray-900'
                     : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
-                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium'
+                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium',
                 ]"
               >
                 Settings
@@ -50,7 +49,7 @@ const isFeedbackModalOpen = ref(false)
                   currentView === 'about'
                     ? 'border-blue-500 text-gray-900'
                     : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
-                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium'
+                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium',
                 ]"
               >
                 About
@@ -58,7 +57,10 @@ const isFeedbackModalOpen = ref(false)
             </div>
           </div>
           <div class="flex items-center">
-            <button @click="isFeedbackModalOpen = true" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <button
+              @click="isFeedbackModalOpen = true"
+              class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+            >
               Feedback
             </button>
           </div>
@@ -81,6 +83,9 @@ const isFeedbackModalOpen = ref(false)
 
     <!-- PWA Reload Prompt -->
     <ReloadPrompt />
-    <FeedbackModal :is-open="isFeedbackModalOpen" @close="isFeedbackModalOpen = false" />
+    <FeedbackModal
+      :is-open="isFeedbackModalOpen"
+      @close="isFeedbackModalOpen = false"
+    />
   </div>
 </template>

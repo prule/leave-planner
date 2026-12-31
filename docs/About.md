@@ -14,11 +14,12 @@ To keep it simple I think it should use local storage on the browser. It could p
 
 It should use Vue.
 
-----
+---
 
 ## Technical Plan
 
 ### Architecture
+
 - **Framework:** Vue.js 3 (using Composition API)
 - **Build Tool:** Vite
 - **State Management:** Pinia (for managing leave data and settings)
@@ -30,6 +31,7 @@ It should use Vue.
 ### Data Model
 
 We need to store:
+
 1.  **Settings:**
     - `startBalance`: Number (Initial leave balance in **hours**, decimal allowed)
     - `startDate`: Date (When the tracking starts)
@@ -54,11 +56,11 @@ We need to store:
 1.  **Monthly Spreadsheet View (Main Interface):**
     - A table-like view showing a row for each month.
     - **Columns:**
-        - **Month:** (e.g., Jan 2024)
-        - **Opening Balance:** (Calculated from previous month)
-        - **Accrued:** (Editable. Defaults to `defaultAccrualRate`. User can type a new number to set the `accrual` for that month.)
-        - **Taken:** (Sum of `Leave Entries` for this month. Clicking it opens the list of leave entries for that month to add/edit/delete.)
-        - **Closing Balance:** (Calculated: `Opening + Accrued - Taken`. **Editable**. User can type a new number to set the `balance` for that month.)
+      - **Month:** (e.g., Jan 2024)
+      - **Opening Balance:** (Calculated from previous month)
+      - **Accrued:** (Editable. Defaults to `defaultAccrualRate`. User can type a new number to set the `accrual` for that month.)
+      - **Taken:** (Sum of `Leave Entries` for this month. Clicking it opens the list of leave entries for that month to add/edit/delete.)
+      - **Closing Balance:** (Calculated: `Opening + Accrued - Taken`. **Editable**. User can type a new number to set the `balance` for that month.)
     - This view allows "always adjusting/overriding" any figure.
 
 2.  **Leave Management:**
@@ -74,16 +76,18 @@ We need to store:
     - Visualizes the projected balance over time, respecting all manual overrides.
 
 ### Logic Flow
+
 1.  **Generate Months:** Start from `startDate` and project into the future based on `projectionHorizon`.
 2.  **Calculate Row by Row:**
-    - **Opening Balance:** Equals the *Closing Balance* of the previous month.
+    - **Opening Balance:** Equals the _Closing Balance_ of the previous month.
     - **Accrued:** Use `MonthlyBalances.accrual` if present, otherwise `defaultAccrualRate`.
     - **Taken:** Sum of `hoursTaken` from all `Leave Entries` falling in this month.
     - **Closing Balance:**
-        - Check for `MonthlyBalances.balance`. If present, use it (this acts as a reset/correction).
-        - Else, calculate: `Opening Balance + Accrued - Taken`.
+      - Check for `MonthlyBalances.balance`. If present, use it (this acts as a reset/correction).
+      - Else, calculate: `Opening Balance + Accrued - Taken`.
 
 ### Roadmap
+
 1.  **Setup:** Initialize Vue project with Vite, Pinia, and Tailwind.
 2.  **Store:** Implement Pinia store with LocalStorage persistence.
 3.  **UI - Settings:** Create form to input base settings (including projection horizon).

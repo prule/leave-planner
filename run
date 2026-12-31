@@ -12,24 +12,23 @@ cd "$(dirname "$0")"
 task="${1:-help}"
 
 verify() {
-  shellcheck run .githooks/*
+  shellcheck run
   pnpm run verify
 }
 
 case "$task" in
   setup)
     pnpm install --frozen-lockfile
-    git config core.hooksPath .githooks
     ;;
   dev | build) pnpm run "$task" ;;
   test)
-    shellcheck run .githooks/*
+    shellcheck run
     pnpm run test
     ;;
   verify)
     if docs/rules/scripts/light-checks.sh; then
       echo "verify: only docs, workflows or portfolio.json changed: light checks only, sonar-check not needed"
-      shellcheck run .githooks/*
+      shellcheck run
       pnpm run verify:light
     else
       verify

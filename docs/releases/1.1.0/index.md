@@ -1,17 +1,16 @@
 ---
-layout:     post
-title:      "Leave planner 1.1.0"
+layout: post
+title: "Leave planner 1.1.0"
 description: "Plan and visualise your annual leave with ease"
-date:    2026-03-02
+date: 2026-03-02
 author: "Paul"
 publishDate: 2026-03-02
 tags:
-- Web dev
-- App
-- LPA
-categories: [ code ]
+  - Web dev
+  - App
+  - LPA
+categories: [code]
 ---
-
 
 # Announcing Leave Planner v1.1.0: Work From Home Tracking & More!
 
@@ -22,6 +21,7 @@ This update brings a feature to help you manage your work life better, along wit
 With the rise of hybrid work, keeping track of the days you work from home is more important than ever, especially for tax purposes. Leave Planner now allows you to easily log your WFH days.
 
 ### Key Features:
+
 - **Monthly Overview:** See a count of your WFH days directly in the monthly spreadsheet view.
 - **Interactive Calendar:** Click on the WFH column to open a calendar where you can toggle days on and off.
 - **Public Holiday Integration:** In the Settings page, you can now select your country to automatically fetch public holiday data from Nager.Date. Public holidays are highlighted in red and cannot be selected as WFH days. If your country has regional holidays, a county/state selector will appear, allowing you to see only the holidays relevant to you.
@@ -44,15 +44,14 @@ As always, your data is stored locally in your browser for maximum privacy. We r
 
 Happy Planning! 🚀
 
-----
+---
 
 ![settings.webp](settings.webp "Settings - enter public holidays data source and financial year start selector")
 
-----
+---
 
 ![fy-totals.webp](fy-totals.webp "Finanical Year Totals")
 
-----
+---
 
 ![wfh-selector.webp](wfh-selector.webp "Work from home selector - public holidays disabled")
-
