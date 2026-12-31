@@ -47,3 +47,9 @@ test('setting_a_balance_keeps_the_months_accrual_and_notes', () => {
 
   expect(store.monthlyBalances).toEqual([{ month: '2026-02', accrual: 5, balance: 50, notes: 'Part time' }])
 })
+
+test('a_saved_start_date_is_kept', () => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings: { startDate: '2025-03-15' } }))
+
+  expect(useLeaveStore().settings.startDate).toBe('2025-03-15')
+})

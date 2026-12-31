@@ -38,9 +38,11 @@ export type LeavePlannerData = {
 
 export const useLeaveStore = defineStore('leave', () => {
   // Default State
+  const today = new Date()
   const defaultSettings: Settings = {
     startBalance: 0,
-    startDate: new Date().toISOString().split('T')[0],
+    // The local date: toISOString() gives the UTC one, which can be yesterday or tomorrow.
+    startDate: `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`,
     defaultAccrualRate: 10,
     projectionHorizon: 12,
     hoursPerDay: 7.6, // Default standard working day

@@ -92,3 +92,15 @@ test.each([
 
   expect(rows.value[0]).toMatchObject({ monthKey: '2026-01', openingBalance: 100 })
 })
+
+test.each([
+  ['sydney_morning', 'Australia/Sydney', '2026-01-31T22:00:00Z', '2026-02-01', '2026-02'],
+  ['los_angeles_evening', 'America/Los_Angeles', '2026-02-01T01:00:00Z', '2026-01-31', '2026-01']
+])('a_new_plan_starts_on_the_users_own_date_%s', (_, timeZone, now, startDate, firstMonth) => {
+  vi.stubEnv('TZ', timeZone)
+  vi.setSystemTime(now)
+
+  const store = useLeaveStore()
+
+  expect([store.settings.startDate, useLeaveCalculations().rows.value[0].monthKey]).toEqual([startDate, firstMonth])
+})
