@@ -13,6 +13,7 @@
 | # | Outcome | Status | PR |
 | --- | --- | --- | --- |
 | B-1 | A plan starts in the month the user chose, in any time zone | Done | [#27](https://github.com/prule/leave-planner/pull/27) |
+| B-2 | A new plan suggests the user's own date as its start | In progress | |
 
 ### B-1: A plan starts in the month the user chose, in any time zone
 
@@ -23,6 +24,16 @@
   - in Sydney, the same plan begins in the same month.
 - **Not in this item**: the start date the app suggests for a new plan, and the date in a backup's file name. Both use today's UTC date.
 - **Depends on**: nothing.
+
+### B-2: A new plan suggests the user's own date as its start
+
+- **Outcome**: someone who opens the app for the first time is offered today's date, by their own calendar, as the start date. Today they are offered the UTC date: yesterday in the morning in Sydney, tomorrow in the evening in Los Angeles. At a month's edge the plan then starts in the wrong month.
+- **Why now**: it is the other half of B-1, and it affects users in Australia.
+- **We know it's done when**:
+  - at 9 am on 1 February 2026 in Sydney, a new plan suggests 1 February 2026 and begins in February;
+  - at 5 pm on 31 January 2026 in Los Angeles, a new plan suggests 31 January 2026 and begins in January.
+- **Not in this item**: the date in a backup's file name, and start dates already saved.
+- **Depends on**: B-1.
 
 ## How to write an item
 
