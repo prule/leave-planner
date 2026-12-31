@@ -1,0 +1,9 @@
+{
+  "name": "Leave Planner",
+  "description": "Plan your annual leave at a glance. Map out time off, balance your days and never lose track of what's left.",
+  "url": "https://leaveplanner.vamonossoftware.com/",
+  "github": "https://github.com/prule/leave-planner",
+  "screenshot": "screenshots/leaveplanner.webp",
+  "screenshotAlt": "Leave Planner screenshot",
+  "order": 14
+}
