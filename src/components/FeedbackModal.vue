@@ -57,12 +57,12 @@ async function submit() {
       class="relative w-full max-w-lg rounded-lg border bg-white p-6 shadow-xl"
     >
       <div class="flex items-center justify-between pb-3">
-        <h3
+        <h2
           id="feedback-modal-title"
           class="text-lg font-semibold text-gray-900"
         >
           Send Feedback
-        </h3>
+        </h2>
         <button
           type="button"
           aria-label="Close feedback dialog"

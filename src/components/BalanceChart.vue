@@ -151,6 +151,10 @@ const chartOptions = computed(() => {
 
 <template>
   <div class="bg-white shadow rounded-lg p-4 h-96">
-    <Line :data="chartData" :options="chartOptions" />
+    <Line
+      :data="chartData"
+      :options="chartOptions"
+      aria-label="Projected leave balance over time"
+    />
   </div>
 </template>

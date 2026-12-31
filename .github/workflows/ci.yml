@@ -19,6 +19,7 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: ./run setup
+      - run: pnpm exec playwright install --with-deps chromium
       - run: CI=true ./run verify
       - run: pnpm audit --audit-level high
       - run: npx @fission-ai/openspec validate --all --strict

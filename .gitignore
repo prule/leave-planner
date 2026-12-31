@@ -126,3 +126,7 @@ npm-shrinkwrap.json
 
 # SonarScanner working directory
 .scannerwork/
+
+# Playwright artifacts
+playwright-report/
+test-results/

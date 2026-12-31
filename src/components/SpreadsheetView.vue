@@ -234,6 +234,7 @@ onMounted(() => {
                 >
                   <input
                     :value="formatNumber(row.accrued)"
+                    :aria-label="`Accrued hours for ${row.displayMonth}`"
                     @change="
                       (e) =>
                         updateAccrual(
@@ -266,6 +267,7 @@ onMounted(() => {
                 >
                   <input
                     :value="formatNumber(row.closingBalance)"
+                    :aria-label="`Closing balance hours for ${row.displayMonth}`"
                     @change="
                       (e) =>
                         updateClosingBalance(
@@ -301,6 +303,7 @@ onMounted(() => {
                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                   <input
                     :value="row.notes"
+                    :aria-label="`Notes for ${row.displayMonth}`"
                     @change="
                       (e) =>
                         store.setMonthlyBalance({
