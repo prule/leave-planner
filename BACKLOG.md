@@ -12,7 +12,7 @@
 
 | # | Outcome | Status | PR |
 | --- | --- | --- | --- |
-| B-1 | A plan starts in the month the user chose, in any time zone | In progress | |
+| B-1 | A plan starts in the month the user chose, in any time zone | Done | [#27](https://github.com/prule/leave-planner/pull/27) |
 
 ### B-1: A plan starts in the month the user chose, in any time zone
 
