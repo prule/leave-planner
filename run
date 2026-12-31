@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Project tasks: ./run <task>
+#
+#   setup    install dependencies and register the git hooks
+#   dev      start the dev server
+#   build    type check, build into dist/ and write dist/version.json
+#   test     run unit tests with coverage
+#   verify   the done-check: check only, never rewrites
+set -euo pipefail
+cd "$(dirname "$0")"
+
+task="${1:-help}"
+
+verify() {
+  shellcheck run .githooks/*
+  pnpm run verify
+}
+
+case "$task" in
+  setup)
+    pnpm install --frozen-lockfile
+    git config core.hooksPath .githooks
+    ;;
+  dev | build) pnpm run "$task" ;;
+  test)
+    shellcheck run .githooks/*
+    pnpm run test
+    ;;
+  verify)
+    if docs/rules/scripts/light-checks.sh; then
+      echo "verify: only docs, workflows or portfolio.json changed: light checks only, sonar-check not needed"
+      shellcheck run .githooks/*
+      pnpm run verify:light
+    else
+      verify
+    fi
+    ;;
+  help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "unknown task: $task" >&2; "$0" help >&2; exit 2 ;;
+esac

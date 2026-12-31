@@ -11,6 +11,8 @@
     "build:gh": "vue-tsc -b && vite build --base=/leave-planner/ && docs/rules/scripts/write-version.sh dist/version.json",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
+    "verify:light": "echo 'verify:light: no formatter configured yet'",
+    "verify": "pnpm run test && pnpm run build",
     "preview": "vite preview",
     "deploy": "npm run deploy:cf && npm run deploy:gh",
     "deploy:cf": "npm run build:cf && wrangler pages deploy dist",
