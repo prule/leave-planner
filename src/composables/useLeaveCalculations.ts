@@ -37,9 +37,9 @@ export function useLeaveCalculations() {
     // Safety check for settings
     if (!store.settings.startDate) return []
     
-    const startDate = new Date(store.settings.startDate)
-    // Normalize to 1st of month
-    const currentDate = new Date(startDate.getFullYear(), startDate.getMonth(), 1)
+    // From the text: new Date('YYYY-MM-DD') is midnight UTC, still the day before west of UTC.
+    const [startYear, startMonth] = store.settings.startDate.split('-').map(Number)
+    const currentDate = new Date(startYear, startMonth - 1, 1)
     
     const horizon = store.settings.projectionHorizon || 12
     const now = new Date()

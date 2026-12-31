@@ -12,8 +12,17 @@
 
 | # | Outcome | Status | PR |
 | --- | --- | --- | --- |
+| B-1 | A plan starts in the month the user chose, in any time zone | Done | [#27](https://github.com/prule/leave-planner/pull/27) |
 
-No items yet.
+### B-1: A plan starts in the month the user chose, in any time zone
+
+- **Outcome**: someone west of UTC, such as in the Americas, who starts a plan on the 1st of a month sees that month first. Today they see the month before, with an extra month of accrual in every balance up to the first one they entered by hand.
+- **Why now**: the balances are wrong, and balances are what the app is for.
+- **We know it's done when**:
+  - in Los Angeles, a plan with the start date 1 January 2026 begins in January 2026, and January opens with the start balance;
+  - in Sydney, the same plan begins in the same month.
+- **Not in this item**: the start date the app suggests for a new plan, and the date in a backup's file name. Both use today's UTC date.
+- **Depends on**: nothing.
 
 ## How to write an item
 
