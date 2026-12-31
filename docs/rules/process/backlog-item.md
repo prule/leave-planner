@@ -40,6 +40,8 @@ Fix every finding from any review, or record in the retro why not, and rerun Ver
 
 Commit (Conventional Commits), push, and open a draft PR so CI runs on it. Tick the change's CI task once the PR's checks are green; archive needs every task ticked.
 
+CI cannot run when the repo has no workflow for a PR, or when its jobs do not start, for example with "account payments have failed". That is not a failed check, so do not wait for it or try to fix it. Verify is then the gate: run it on the PR's last commit, put the result of each check in the PR, say there that CI did not run, and tick the CI task.
+
 ## 6. Archive
 
 Run `/openspec-archive-change` so the spec deltas merge into `openspec/specs/` and the change moves to `openspec/changes/archive/`.
@@ -56,4 +58,6 @@ Run `/ponytail:ponytail-debt`, then write `retrospectives/b-<n>-<item-slug>.md` 
 
 ## 8. PR
 
-Set the backlog item to **Done** with its PR. Commit the archived change, the updated specs and the retro, and push. Fill in the PR body from `.github/pull_request_template.md` and mark the PR ready. Then stop: the user merges it, unless the project's `AGENTS.md` tells you to.
+Set the backlog item to **Done** with its PR. Commit the archived change, the updated specs and the retro, and push. Fill in the PR body from `.github/pull_request_template.md` and mark the PR ready. Then stop: the user merges it.
+
+If the project's `AGENTS.md` tells you to merge, squash-merge once the checks are green on the last commit (`gh pr merge --squash --delete-branch`). Never merge on red. If CI could not run, leave the merge to the user.
