@@ -10,10 +10,10 @@
 
 ## Status
 
-| # | Outcome | Status | PR |
-| --- | --- | --- | --- |
-| B-1 | A plan starts in the month the user chose, in any time zone | Done | [#27](https://github.com/prule/leave-planner/pull/27) |
-| B-2 | A new plan suggests the user's own date as its start | Done | [#28](https://github.com/prule/leave-planner/pull/28) |
+| #   | Outcome                                                     | Status | PR                                                    |
+| --- | ----------------------------------------------------------- | ------ | ----------------------------------------------------- |
+| B-1 | A plan starts in the month the user chose, in any time zone | Done   | [#27](https://github.com/prule/leave-planner/pull/27) |
+| B-2 | A new plan suggests the user's own date as its start        | Done   | [#28](https://github.com/prule/leave-planner/pull/28) |
 
 ### B-1: A plan starts in the month the user chose, in any time zone
 

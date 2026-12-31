@@ -5,10 +5,12 @@ Leave Planner is a privacy-first, browser-only Vue 3 SPA (Vite + TypeScript). St
 ## Goals / Non-Goals
 
 **Goals:**
+
 - One root `CLAUDE.md` an agent can read at session start to work correctly.
 - Accurate stack, layout, data model, build/deploy, and gotchas.
 
 **Non-Goals:**
+
 - Duplicating README end-user content (install/PWA instructions).
 - Adding tests, lint, or any tooling (documenting reality only).
 - OpenSpec workflow docs (the `openspec/` dir speaks for itself).

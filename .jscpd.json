@@ -1,0 +1,11 @@
+{
+  "threshold": 0,
+  "ignore": [
+    "**/*.test.ts",
+    "docs/rules/**",
+    "dist/**",
+    "coverage/**",
+    "node_modules/**"
+  ],
+  "reporters": ["console"]
+}

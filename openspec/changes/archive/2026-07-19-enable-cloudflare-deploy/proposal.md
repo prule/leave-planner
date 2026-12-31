@@ -14,9 +14,11 @@ The app currently deploys only to GitHub Pages (`gh-pages -d dist`) under the su
 ## Capabilities
 
 ### New Capabilities
+
 - `deployment`: How the app is built and published — the two target hosts, per-target base path, and deploy commands.
 
 ### Modified Capabilities
+
 <!-- none committed yet -->
 
 ## Impact

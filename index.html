@@ -5,24 +5,36 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Leave Planner</title>
-    <link rel="stylesheet" href="https://promo-manager.netlify.app/promo-style.css">  </head>
+    <link
+      rel="stylesheet"
+      href="https://promo-manager.netlify.app/promo-style.css"
+    />
+  </head>
   <body>
     <div id="app"></div>
 
     <!-- Default Promo -->
-    <div id="promo-banner" class="promo-banner">
-        <div class="promo-content">
-            <span>Default Promo Text</span>
-            <a href="#">Default Link</a>
-        </div>
-        <button id="close-promo-btn" class="close-promo-btn" aria-label="Close banner">&times;</button>
-    </div>
+    <aside id="promo-banner" class="promo-banner" aria-label="Announcement">
+      <div class="promo-content">
+        <span>Default Promo Text</span>
+        <a href="#">Default Link</a>
+      </div>
+      <button
+        id="close-promo-btn"
+        class="close-promo-btn"
+        aria-label="Close banner"
+      >
+        &times;
+      </button>
+    </aside>
 
     <script type="module" src="/src/main.ts"></script>
     <script src="https://promo-manager.netlify.app/client.js"></script>
 
     <!-- Cloudflare Web Analytics -->
+    <!-- prettier-ignore -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "75498272fdbf40a5baf663df9cf02333"}'></script>
+    <!-- betterleaks:allow -->
     <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

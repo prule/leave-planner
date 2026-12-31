@@ -7,11 +7,13 @@ The user wants to deploy to **both** GitHub Pages (unchanged, for existing users
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Publish the same app to both GitHub Pages (`/leave-planner/`) and Cloudflare Pages (custom domain, root path).
 - Each target's assets, PWA manifest, and service worker resolve correctly for that target's base path.
 - One combined command deploys both; per-target commands available.
 
 **Non-Goals:**
+
 - Removing GitHub Pages.
 - Git-connected auto-build in the Cloudflare dashboard (using CLI instead).
 - Switching analytics to a Cloudflare Pages binding (tracked by `remove-google-analytics`).

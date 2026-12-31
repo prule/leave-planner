@@ -11,9 +11,11 @@ The app loads Google Analytics (gtag.js, `G-YBC4E2Q97S`) from `index.html`. Goog
 ## Capabilities
 
 ### New Capabilities
+
 - `web-analytics`: Client-side page-view analytics for the deployed app — which provider is used, how it is loaded, and its privacy properties.
 
 ### Modified Capabilities
+
 <!-- none -->
 
 ## Impact
