@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import { ref, watch } from "vue";
+import { StoredLeavePlannerSchema } from "../lib/schemas";
 
 export interface Settings {
   startBalance: number;
@@ -127,7 +128,15 @@ export const useLeaveStore = defineStore("leave", () => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
       try {
-        const data = JSON.parse(stored);
+        const parsed = StoredLeavePlannerSchema.safeParse(JSON.parse(stored));
+        if (!parsed.success) {
+          console.error(
+            "Stored leave planner data failed validation",
+            parsed.error,
+          );
+          return;
+        }
+        const data = parsed.data;
         if (data.settings) {
           settings.value = { ...defaultSettings, ...data.settings };
         }

@@ -1,6 +1,13 @@
 <script setup lang="ts">
-import { useLeaveStore, type LeavePlannerData } from "../stores/leaveStore";
+import { useLeaveStore } from "../stores/leaveStore";
 import { ref, watch, onMounted } from "vue";
+import { httpClient, HttpClientError } from "../lib/httpClient";
+import {
+  CountriesResponseSchema,
+  ImportLeavePlannerSchema,
+  PublicHolidaysResponseSchema,
+  type Country,
+} from "../lib/schemas";
 
 const store = useLeaveStore();
 
@@ -8,7 +15,7 @@ const store = useLeaveStore();
 const form = ref({ ...store.settings });
 
 // Country data
-const countries = ref<{ countryCode: string; name: string }[]>([]);
+const countries = ref<Country[]>([]);
 const counties = ref<{ countyCode: string; name: string }[]>([]);
 const loadingCountries = ref(false);
 const loadingCounties = ref(false);
@@ -19,16 +26,15 @@ async function fetchCountries() {
   loadingCountries.value = true;
   countryError.value = null;
   try {
-    const response = await fetch(
+    countries.value = await httpClient.getJson(
       "https://date.nager.at/api/v3/AvailableCountries",
+      CountriesResponseSchema,
     );
-    if (!response.ok) {
-      throw new Error(`Failed to fetch countries: ${response.statusText}`);
-    }
-    countries.value = await response.json();
   } catch (error: unknown) {
     countryError.value =
-      error instanceof Error ? error.message : "Failed to fetch countries";
+      error instanceof HttpClientError
+        ? error.message
+        : "Could not load available countries.";
     console.error(error);
   } finally {
     loadingCountries.value = false;
@@ -38,38 +44,19 @@ async function fetchCountries() {
 async function fetchCounties(countryCode: string) {
   loadingCounties.value = true;
   countyError.value = null;
-  counties.value = []; // Clear previous counties
+  counties.value = [];
   try {
     const year = new Date().getFullYear();
-    const response = await fetch(
+    const holidays = await httpClient.getJson(
       `https://date.nager.at/api/v3/PublicHolidays/${year}/${countryCode}`,
+      PublicHolidaysResponseSchema,
     );
 
-    if (!response.ok) {
-      throw new Error(`Failed to fetch holidays: ${response.statusText}`);
-    }
-
-    const holidays: unknown = await response.json();
-
-    // Extract unique counties
     const countySet = new Set<string>();
-    if (Array.isArray(holidays)) {
-      holidays.forEach((h: unknown) => {
-        if (
-          typeof h === "object" &&
-          h !== null &&
-          "counties" in h &&
-          Array.isArray(h.counties)
-        ) {
-          h.counties.forEach((c: unknown) => {
-            if (typeof c === "string") countySet.add(c);
-          });
-        }
-      });
-    }
+    holidays.forEach((h) => {
+      h.counties?.forEach((c) => countySet.add(c));
+    });
 
-    // Convert to array for dropdown
-    // We don't have names, so we use the code as the name
     counties.value = Array.from(countySet)
       .sort()
       .map((c) => ({
@@ -78,7 +65,9 @@ async function fetchCounties(countryCode: string) {
       }));
   } catch (error: unknown) {
     countyError.value =
-      error instanceof Error ? error.message : "Failed to fetch holidays";
+      error instanceof HttpClientError
+        ? error.message
+        : "Could not load regions for this country.";
     console.error(error);
   } finally {
     loadingCounties.value = false;
@@ -157,15 +146,14 @@ function handleFileImport(event: Event) {
       if (typeof text !== "string") {
         throw new Error("File content is not valid text.");
       }
-      const data = JSON.parse(text) as LeavePlannerData;
-
-      // Basic validation to ensure the data looks correct
-      if (
-        data.settings &&
-        Array.isArray(data.leaveEntries) &&
-        Array.isArray(data.monthlyBalances)
-      ) {
-        store.importData(data);
+      const parsed = ImportLeavePlannerSchema.safeParse(JSON.parse(text));
+      if (parsed.success) {
+        store.importData({
+          settings: { ...store.settings, ...parsed.data.settings },
+          leaveEntries: parsed.data.leaveEntries,
+          monthlyBalances: parsed.data.monthlyBalances,
+          wfhDates: parsed.data.wfhDates ?? [],
+        });
         alert("Data imported successfully!");
       } else {
         throw new Error("Invalid data structure in JSON file.");

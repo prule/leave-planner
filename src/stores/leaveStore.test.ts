@@ -71,3 +71,16 @@ test("a_saved_start_date_is_kept", () => {
 
   expect(useLeaveStore().settings.startDate).toBe("2025-03-15");
 });
+
+test("invalid_stored_schema_is_rejected_and_logged", () => {
+  const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({ leaveEntries: [{ id: 123, hoursTaken: "bad" }] }),
+  );
+
+  const store = useLeaveStore();
+
+  expect(store.leaveEntries).toEqual([]);
+  expect(logged).toHaveBeenCalledOnce();
+});

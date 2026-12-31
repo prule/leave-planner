@@ -1,4 +1,7 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+const appVersion = __APP_VERSION__;
+const gitCommit = __APP_BUILD__;
+</script>
 <template>
   <div class="bg-white shadow rounded-lg p-6 max-w-3xl mx-auto">
     <h2 class="text-2xl font-bold mb-6 text-gray-800">About Leave Planner</h2>
@@ -166,6 +169,33 @@
               </p>
             </div>
           </div>
+        </div>
+      </div>
+      <div
+        class="border-t border-gray-200 pt-6 mt-8 text-sm text-gray-500 flex flex-wrap items-center justify-between gap-4"
+      >
+        <p>
+          Version
+          <span class="font-mono text-gray-700">{{ appVersion }}</span> · Build
+          <span class="font-mono text-gray-700">{{ gitCommit }}</span>
+        </p>
+        <div class="flex gap-4">
+          <a
+            href="https://leaveplanner.vamonossoftware.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-blue-600 hover:underline"
+          >
+            Website
+          </a>
+          <a
+            href="https://github.com/prule/leave-planner"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-blue-600 hover:underline"
+          >
+            GitHub Repository
+          </a>
         </div>
       </div>
     </div>
