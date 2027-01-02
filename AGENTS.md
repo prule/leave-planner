@@ -15,6 +15,8 @@ Leave Planner — privacy-first, browser-only Vue 3 + Vite + Pinia PWA for leave
 - **Stack deviation:** Vue 3, Pinia, and `localStorage` instead of React, Zustand, and Dexie ([ADR 0001](docs/adr/0001-vue-pinia-localstorage-stack.md)).
 - **Subsystems:** Read [docs/subsystems.md](docs/subsystems.md) before adding shared logic.
 - **Two deploy base paths:** `pnpm run build:cf` uses `/` (Cloudflare Pages); `pnpm run build:gh` uses `/leave-planner/` (GitHub Pages). Never publish one target's `dist/` to the other.
+- **Version:** release-please sets the version: never bump it by hand. Each push to `main` opens or updates a release PR; merging that PR bumps `package.json`, writes `CHANGELOG.md` and tags the release.
+- **Service worker:** its filename stays `sw-1.1.0.js` in every version. Installed copies check that URL for updates, so renaming it strands them.
 - **Privacy:** Never add a backend, remote storage, or personal-data upload.
 - **Process:** Before starting a backlog item, read `docs/rules/process/backlog-item.md` and follow it.
 

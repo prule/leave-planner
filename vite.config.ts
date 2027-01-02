@@ -34,7 +34,9 @@ export default defineConfig({
   plugins: [
     vue(),
     VitePWA({
-      filename: `sw-${version}.js`,
+      // Installed copies check this URL for updates, so it must never change,
+      // not even when the version does: a new name would strand them.
+      filename: "sw-1.1.0.js",
       registerType: "prompt",
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "masked-icon.svg"],
       manifest: {
